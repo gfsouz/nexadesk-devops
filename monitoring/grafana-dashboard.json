@@ -1,0 +1,38 @@
+{
+  "dashboard": {
+    "title": "NexaDesk DORA Metrics",
+    "panels": [
+      {
+        "id": 1,
+        "title": "Lead Time for Changes",
+        "type": "stat",
+        "targets": [{"expr": "dora_lead_time"}],
+        "gridPos": {"h": 8, "w": 6, "x": 0, "y": 0}
+      },
+      {
+        "id": 2,
+        "title": "Deployment Frequency",
+        "type": "stat",
+        "targets": [{"expr": "dora_deploy_frequency"}],
+        "gridPos": {"h": 8, "w": 6, "x": 6, "y": 0}
+      },
+      {
+        "id": 3,
+        "title": "Change Failure Rate",
+        "type": "stat",
+        "targets": [{"expr": "dora_failure_rate"}],
+        "gridPos": {"h": 8, "w": 6, "x": 12, "y": 0}
+      },
+      {
+        "id": 4,
+        "title": "MTTR",
+        "type": "stat",
+        "targets": [{"expr": "dora_mttr"}],
+        "gridPos": {"h": 8, "w": 6, "x": 18, "y": 0}
+      }
+    ],
+    "schemaVersion": 36,
+    "version": 1
+  },
+  "overwrite": true
+}

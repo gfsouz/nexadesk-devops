@@ -1,0 +1,43 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nexadesk
+  namespace: staging
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: nexadesk
+  template:
+    metadata:
+      labels:
+        app: nexadesk
+    spec:
+      containers:
+        - name: api
+          image: nexadesk/api:latest
+          ports:
+            - containerPort: 3000
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 3000
+            initialDelaySeconds: 5
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 3000
+            initialDelaySeconds: 3
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: nexadesk
+  namespace: staging
+spec:
+  selector:
+    app: nexadesk
+  ports:
+    - port: 80
+      targetPort: 3000
+  type: ClusterIP
